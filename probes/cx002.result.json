@@ -1,0 +1,48 @@
+{
+  "probe": "CX-002",
+  "input": {
+    "path": "probes/gh002.json",
+    "branch": "gh-probe",
+    "blob_sha": "9b89d159bd1c953668f404305790c8ea5c288d02",
+    "revision": 2,
+    "expected_sum_of_squares": 87
+  },
+  "calculation": {
+    "python": {
+      "sum_of_squares": 87,
+      "exit_status": 0
+    },
+    "c": {
+      "sum_of_squares": 87,
+      "compile_exit_status": 0,
+      "exit_status": 0
+    },
+    "output_comparison": {
+      "identical": true,
+      "exit_status": 0
+    },
+    "input_blob_sha_verified": true
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "gcc": "14.2.0",
+    "visible_logical_cpus": 3,
+    "visible_cores": 3,
+    "affinity": "0-2",
+    "cgroup_v2": {
+      "cpu_max": "200000 100000",
+      "cpuset_cpus_effective": "0-2",
+      "quota_cpus": 2
+    },
+    "cpu_sample": {
+      "workers": 3,
+      "wall_window_seconds": 0.8,
+      "aggregate_cpu_seconds": 1.697,
+      "effective_cpus": 2.12,
+      "exit_status": 0
+    }
+  }
+}
