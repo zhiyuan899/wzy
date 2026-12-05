@@ -1,0 +1,11 @@
+{
+  "probe": "GH-002",
+  "purpose": "non-sensitive connector write test",
+  "values": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "expected_sum_of_squares": 87
+}
