@@ -1,0 +1,31 @@
+name: CX-003 Topological Sort
+
+on:
+  push:
+    branches:
+      - gh-probe
+    paths:
+      - 'probes/cx003/**'
+      - '.github/workflows/cx003-toposort.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out triggering commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and verify the synthetic graphs
+        run: python3 -B probes/cx003/test_toposort.py cx003-receipt.json
+      - name: Upload JSON receipt
+        if: ${{ !cancelled() && hashFiles('cx003-receipt.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cx003-receipt
+          path: cx003-receipt.json
+          retention-days: 1
