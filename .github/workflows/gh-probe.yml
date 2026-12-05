@@ -1,21 +1,37 @@
-name: GH-005 synthetic compute probe
+name: GH-006 C compute and artifact probe
 on:
   push:
     branches: [gh-probe]
     paths: ['.github/workflows/gh-probe.yml']
 permissions: {}
 jobs:
-  compute:
+  compile:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Compute and verify
+      - name: Compile and verify
         shell: bash
         run: |
-          python3 - <<'PY'
-          import json
-          values = [2, 3, 5, 7]
-          result = sum(x*x for x in values)
-          assert result == 87
-          print(json.dumps({'probe': 'GH-005', 'result': result, 'status': 'passed'}))
-          PY
+          set -euo pipefail
+          mkdir -p out
+          cat > probe.c <<'EOF'
+          #include <stdio.h>
+          int main(void) {
+              const int x[] = {2,3,5,7};
+              int s = 0;
+              for (unsigned i=0; i<sizeof(x)/sizeof(x[0]); ++i) s += x[i]*x[i];
+              if (s != 87) return 1;
+              printf("{\"probe\":\"GH-006\",\"result\":%d,\"status\":\"passed\"}\n", s);
+              return 0;
+          }
+          EOF
+          gcc -std=c11 -Wall -Wextra -Werror probe.c -o out/probe
+          out/probe | tee out/result.json
+          (cd out && sha256sum probe result.json > SHA256SUMS)
+      - name: Upload synthetic artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh006-results
+          path: out/
+          retention-days: 1
+          if-no-files-found: error
