@@ -1,0 +1,21 @@
+name: GH-005 synthetic compute probe
+on:
+  push:
+    branches: [gh-probe]
+    paths: ['.github/workflows/gh-probe.yml']
+permissions: {}
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Compute and verify
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          values = [2, 3, 5, 7]
+          result = sum(x*x for x in values)
+          assert result == 87
+          print(json.dumps({'probe': 'GH-005', 'result': result, 'status': 'passed'}))
+          PY
